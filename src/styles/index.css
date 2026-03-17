@@ -1,0 +1,204 @@
+/* 主样式文件 */
+@import './variables.css';
+
+/* ========== 应用整体布局 ========== */
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, var(--noir-deepest) 0%, var(--noir-deep) 100%);
+  overflow: hidden;
+  padding: 0;
+}
+
+.app-header {
+  background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  text-align: center;
+  border-bottom: 2px solid var(--color-primary);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-timeline);
+}
+
+.app-title {
+  font-size: var(--font-size-huge);
+  font-weight: 900;
+  margin-bottom: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.title-main {
+  color: var(--color-primary);
+  text-shadow:
+    0 0 10px rgba(212, 165, 116, 0.5),
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+  letter-spacing: 8px;
+}
+
+.title-sub {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.app-subtitle {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-md);
+  letter-spacing: 1px;
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--spacing-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* 关键：允许flex子元素收缩 */
+}
+
+/* ========== React Flow 自定义样式 ========== */
+.react-flow {
+  background-color: transparent;
+}
+
+/* React Flow 节点样式 */
+.react-flow__node {
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.react-flow__node:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+.react-flow__node.selected {
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+/* React Flow 连线样式 - 增强版 */
+.react-flow__edge-path {
+  stroke: #666666;
+  stroke-width: 2;
+  opacity: 0.5;
+  transition: all var(--transition-fast);
+  filter: drop-shadow(0 0 2px rgba(102, 102, 102, 0.3));
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke: #f5d875;
+  stroke-width: 4;
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(245, 216, 117, 0.6));
+  animation: pulse-edge 2s ease-in-out infinite;
+}
+
+@keyframes pulse-edge {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(245, 216, 117, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(245, 216, 117, 0.9));
+  }
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #999999;
+  stroke-width: 3;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 4px rgba(153, 153, 153, 0.5));
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #f5d875;
+  stroke-width: 4;
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(245, 216, 117, 0.8));
+}
+
+/* 连线箭头样式 */
+.react-flow__edge .react-flow__edge-marker {
+  filter: drop-shadow(0 0 4px rgba(201, 165, 90, 0.4));
+}
+
+.react-flow__edge.animated .react-flow__edge-marker {
+  filter: drop-shadow(0 0 8px rgba(245, 216, 117, 0.8));
+}
+
+/* React Flow 控制按钮 */
+.react-flow__controls {
+  background-color: rgba(18, 18, 18, 0.95);
+  border: 1px solid var(--gold-standard);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+}
+
+.react-flow__controls-button {
+  background-color: rgba(36, 36, 36, 0.9);
+  border-bottom: 1px solid rgba(201, 165, 90, 0.3);
+  color: var(--gold-standard);
+  transition: all var(--transition-fast);
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--gold-standard);
+  color: var(--noir-deepest);
+}
+
+/* React Flow Minimap */
+.react-flow__minimap {
+  background-color: rgba(18, 18, 18, 0.95);
+  border: 1px solid var(--gold-standard);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(10px);
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 1024px) {
+  .app-title {
+    font-size: var(--font-size-xxl);
+  }
+
+  .title-sub {
+    font-size: var(--font-size-lg);
+  }
+
+  .react-flow-wrapper {
+    height: calc(100vh - 150px);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: var(--spacing-md);
+  }
+
+  .app-title {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+  }
+
+  .title-main {
+    letter-spacing: 4px;
+  }
+
+  .title-sub {
+    font-size: var(--font-size-md);
+  }
+
+  .app-subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .react-flow-wrapper {
+    height: calc(100vh - 120px);
+  }
+}

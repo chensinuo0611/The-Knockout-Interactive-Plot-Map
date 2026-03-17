@@ -1,0 +1,173 @@
+/* 图片管理页面样式 */
+
+/* 覆盖 .app 的 overflow 限制 */
+.app:has(.image-manager) {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.image-manager {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--noir-deepest) 0%, var(--noir-deep) 100%);
+  padding: var(--spacing-xl);
+  padding-bottom: 60px; /* 底部留白 */
+}
+
+.manager-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 2px solid var(--gold-standard);
+}
+
+.manager-header h1 {
+  font-size: var(--font-size-xxl);
+  color: var(--gold-brilliant);
+  text-shadow: 0 0 10px rgba(245, 216, 117, 0.5);
+}
+
+.manager-actions {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.btn-export,
+.btn-import,
+.btn-back {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(201, 165, 90, 0.2);
+  border: 2px solid var(--gold-standard);
+  border-radius: var(--radius-md);
+  color: var(--gold-standard);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-export:hover,
+.btn-import:hover,
+.btn-back:hover {
+  background: var(--gold-standard);
+  color: var(--noir-deepest);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(201, 165, 90, 0.4);
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  padding-bottom: var(--spacing-xl);
+}
+
+.event-card {
+  background: linear-gradient(
+    135deg,
+    rgba(42, 37, 32, 0.98) 0%,
+    rgba(26, 26, 26, 0.98) 100%
+  );
+  border: 2px solid var(--gold-standard);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 20px rgba(201, 165, 90, 0.3);
+  border-color: var(--gold-rich);
+}
+
+.event-preview {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--noir-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--gold-standard);
+  overflow: hidden;
+}
+
+.event-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  color: var(--gold-dim);
+  font-size: var(--font-size-lg);
+}
+
+.event-info {
+  padding: var(--spacing-md);
+}
+
+.event-id {
+  font-size: var(--font-size-xs);
+  color: var(--gold-muted);
+  margin-bottom: var(--spacing-xs);
+  font-family: monospace;
+}
+
+.event-name {
+  font-size: var(--font-size-md);
+  color: var(--gold-standard);
+  margin-bottom: var(--spacing-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.event-episode {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+.event-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.btn-upload,
+.btn-remove {
+  flex: 1;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--gold-standard);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.btn-upload {
+  background: rgba(201, 165, 90, 0.2);
+  color: var(--gold-standard);
+}
+
+.btn-upload:hover {
+  background: var(--gold-standard);
+  color: var(--noir-deepest);
+}
+
+.btn-remove {
+  background: rgba(139, 47, 47, 0.2);
+  border-color: #8b2f2f;
+  color: #ff6b6b;
+}
+
+.btn-remove:hover {
+  background: #8b2f2f;
+  color: white;
+}

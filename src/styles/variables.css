@@ -1,0 +1,194 @@
+/* 《狂飙》剧情拉片 - 黑金高级配色方案 */
+
+/* ========== 核心配色体系 ========== */
+:root {
+  /* === 黑色系（背景层）=== */
+  --noir-deepest: #0a0a0a;        /* 最深黑 - 主背景 */
+  --noir-deep: #121212;           /* 深黑 - 次级背景 */
+  --noir-medium: #1a1a1a;         /* 中黑 - 三级背景 */
+  --noir-light: #242424;          /* 浅黑 - 卡片背景 */
+
+  /* === 金色系（强调层）=== */
+  --gold-brilliant: #f5d875;      /* 璀璨金 - 最高优先级/核心事件 */
+  --gold-rich: #d9b856;           /* 浓金 - 主要强调/主线 */
+  --gold-standard: #c9a55a;       /* 标准金 - 常规强调 */
+  --gold-muted: #a88742;          /* 暗金 - 支线/次要 */
+  --gold-shadow: #87682e;         /* 阴影金 - 背景装饰 */
+  --gold-dim: #6b5424;            /* 暗淡金 - 禁用状态 */
+
+  /* === 中性色（辅助层）=== */
+  --gray-bright: #e8e8e8;         /* 亮灰 - 主要文字 */
+  --gray-medium: #b8b8b8;         /* 中灰 - 次要文字 */
+  --gray-dim: #787878;            /* 暗灰 - 三级文字 */
+  --gray-dark: #484848;           /* 深灰 - 禁用文字 */
+
+  /* ========== 语义化映射 ========== */
+
+  /* 主色调 */
+  --color-primary: var(--gold-standard);
+  --color-primary-dark: var(--gold-muted);
+  --color-primary-light: var(--gold-rich);
+  --color-primary-brilliant: var(--gold-brilliant);
+
+  /* 背景色 */
+  --color-bg-primary: var(--noir-deepest);
+  --color-bg-secondary: var(--noir-deep);
+  --color-bg-tertiary: var(--noir-medium);
+  --color-bg-card: var(--noir-light);
+
+  /* 文字颜色 */
+  --color-text-primary: var(--gray-bright);
+  --color-text-secondary: var(--gray-medium);
+  --color-text-tertiary: var(--gray-dim);
+  --color-text-disabled: var(--gray-dark);
+
+  /* 故事线统一金色系渐变 */
+  --color-storyline-gaoqiqiang: var(--gold-rich);         /* 高启强主线 - 浓金 */
+  --color-storyline-gaoqisheng: var(--gold-standard);     /* 高启盛 - 标准金 */
+  --color-storyline-tang: var(--gold-muted);              /* 唐氏兄弟 - 暗金 */
+  --color-storyline-xujiang: var(--gold-shadow);          /* 徐江线 - 阴影金 */
+  --color-storyline-police: var(--gold-standard);         /* 警方 - 标准金 */
+  --color-storyline-chenshuting: #b89f5a;                 /* 陈书婷线 - 暖金 */
+  --color-storyline-chentai: var(--gold-dim);             /* 陈泰/幕后 - 暗淡金 */
+  --color-storyline-chenjinmo: var(--gold-muted);         /* 陈金默线 - 暗金 */
+
+  /* 事件类型 - 通过边框粗细区分 */
+  --border-width-core: 3px;           /* 核心转折点 */
+  --border-width-important: 2.5px;    /* 重要冲突 */
+  --border-width-normal: 2px;         /* 策略布局 */
+  --border-width-minor: 1.5px;        /* 线索/情感 */
+
+  /* 事件类型颜色（保留金色系） */
+  --color-event-turning: var(--gold-brilliant);       /* 核心转折 - 璀璨金 */
+  --color-event-conflict: var(--gold-rich);           /* 冲突对抗 - 浓金 */
+  --color-event-strategy: var(--gold-standard);       /* 策略布局 - 标准金 */
+  --color-event-clue: var(--gold-muted);              /* 线索调查 - 暗金 */
+  --color-event-emotion: var(--gold-shadow);          /* 情感关系 - 阴影金 */
+
+  /* 连线类型 - 统一金色系 */
+  --color-relation-primary: var(--gold-standard);     /* 因果关系 - 标准金 */
+  --color-relation-secondary: var(--gold-muted);      /* 时间先后 - 暗金 */
+  --color-relation-important: var(--gold-rich);       /* 关键连接 - 浓金 */
+
+  /* 状态颜色 */
+  --color-hover: var(--gold-rich);
+  --color-active: var(--gold-brilliant);
+  --color-selected: var(--gold-rich);
+  --color-disabled: var(--gold-dim);
+
+  /* 间距系统 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+
+  /* 圆角系统 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* 阴影系统 - 黑金专属 */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.8);
+  --shadow-gold-glow: 0 0 20px rgba(201, 165, 90, 0.5);        /* 标准金外发光 */
+  --shadow-gold-intense: 0 0 30px rgba(245, 216, 117, 0.6);    /* 璀璨金强发光 */
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+
+  /* 过渡系统 */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* 字体系统 */
+  --font-family: 'FangSong', '仿宋', 'STFangsong', 'SimSun', '宋体', serif;
+  --font-family-modal: 'KaiTi', '楷体', 'STKaiti', 'SimSun', '宋体', serif;
+  --font-size-xs: 14px;
+  --font-size-sm: 16px;
+  --font-size-md: 18px;
+  --font-size-lg: 20px;
+  --font-size-xl: 26px;
+  --font-size-xxl: 32px;
+  --font-size-huge: 48px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Z-index层级 */
+  --z-index-background: 0;
+  --z-index-content: 10;
+  --z-index-timeline: 20;
+  --z-index-edge: 25;
+  --z-index-node: 30;
+  --z-index-tooltip: 40;
+  --z-index-modal: 50;
+  --z-index-dropdown: 60;
+}
+
+/* ========== 全局样式 ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* 添加微妙的纹理效果 */
+  background-image:
+    radial-gradient(ellipse at top, rgba(201, 165, 90, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at bottom left, rgba(201, 165, 90, 0.02) 0%, transparent 40%);
+}
+
+/* ========== 工具类 ========== */
+.text-gold { color: var(--gold-standard); }
+.text-gold-rich { color: var(--gold-rich); }
+.text-gold-brilliant { color: var(--gold-brilliant); }
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+
+.bg-noir { background-color: var(--noir-deepest); }
+.bg-card { background-color: var(--noir-light); }
+.bg-gold-gradient {
+  background: linear-gradient(135deg, var(--gold-shadow) 0%, var(--gold-muted) 100%);
+}
+
+/* ========== 滚动条样式（黑金主题）========== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--noir-medium);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-rich) 0%, var(--gold-muted) 100%);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--noir-medium);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--gold-brilliant) 0%, var(--gold-rich) 100%);
+}
+
+/* ========== 选中文字样式 ========== */
+::selection {
+  background-color: var(--gold-standard);
+  color: var(--noir-deepest);
+}
+
+::-moz-selection {
+  background-color: var(--gold-standard);
+  color: var(--noir-deepest);
+}

@@ -1,0 +1,153 @@
+/* 章节节点样式 - 更大、更显眼 */
+
+.chapter-node {
+  background: linear-gradient(
+    135deg,
+    rgba(36, 36, 36, 0.98) 0%,
+    rgba(18, 18, 18, 0.98) 100%
+  );
+  border: 3px solid var(--gold-standard);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  min-width: 280px;
+  max-width: 320px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-lg), var(--shadow-gold-glow);
+}
+
+/* 顶部金色光晕 */
+.chapter-node::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold-brilliant) 50%,
+    transparent 100%
+  );
+  opacity: 0.8;
+}
+
+/* 内部金色背景光 */
+.chapter-node::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(245, 216, 117, 0.12) 0%,
+    transparent 60%
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hover 状态 */
+.chapter-node:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: var(--shadow-gold-intense), var(--shadow-lg);
+  border-color: var(--gold-brilliant);
+  border-width: 4px;
+}
+
+.chapter-node:hover .chapter-hint {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 高亮状态 */
+.chapter-node.highlighted {
+  border-color: var(--gold-brilliant);
+  border-width: 4px;
+  box-shadow: var(--shadow-gold-intense), var(--shadow-lg);
+  transform: scale(1.08);
+}
+
+/* 淡化状态 */
+.chapter-node.dimmed {
+  opacity: 0.3;
+  filter: grayscale(0.7);
+}
+
+/* 章节标题 */
+.chapter-title {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--gold-brilliant);
+  text-align: center;
+  margin-bottom: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 10px rgba(245, 216, 117, 0.3);
+}
+
+/* 章节副标题 */
+.chapter-subtitle {
+  font-size: 18px;
+  font-weight: var(--font-weight-medium);
+  color: var(--gold-muted);
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+/* 事件数量徽章 */
+.chapter-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold-rich) 0%, var(--gold-standard) 100%);
+  color: var(--noir-deepest);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  margin: 0 auto;
+  display: block;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(245, 216, 117, 0.4);
+}
+
+/* 点击提示 */
+.chapter-hint {
+  position: absolute;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  font-size: var(--font-size-xs);
+  color: var(--gold-muted);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all var(--transition-normal);
+  z-index: 1;
+}
+
+/* React Flow Handle */
+.chapter-node .react-flow__handle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold-brilliant);
+  border: 3px solid var(--noir-deepest);
+  box-shadow: 0 0 12px var(--gold-brilliant);
+}
+
+.chapter-node:hover .react-flow__handle {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 0 20px var(--gold-brilliant);
+}
